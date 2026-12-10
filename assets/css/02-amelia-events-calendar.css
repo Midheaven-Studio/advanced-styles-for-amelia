@@ -22,11 +22,11 @@
     --ev-calendar-event-name-font-size: 16px;
 
     /* ---------- Modal ---------- */
-    --ev-modal-background: var(--amx-color-surface-dark);
+    --ev-modal-background: var(--amx-color-surface);
     --ev-modal-border: var(--amx-container-border);
     --ev-modal-shadow: var(--amx-container-shadow);
     --ev-modal-border-radius: var(--amx-container-border-radius);
-    --ev-modal-text-color: var(--amx-color-text-inverse);
+    --ev-modal-text-color: var(--amx-color-text);
 
     /* ---------- Event details ---------- */
     --ev-event-name-font: var(--amx-font-heading);
@@ -38,8 +38,8 @@
     --ev-description-highlight-color: var(--amx-color-accent);
     --ev-organiser-name-font: var(--amx-font-person-name);
     --ev-organiser-name-text-transform: var(--amx-person-name-text-transform);
-    --ev-attendees-panel-background: var(--amx-color-surface-dark);
-    --ev-attendees-panel-top-border: 1px solid var(--amx-color-accent);
+    --ev-attendees-panel-background: var(--ev-modal-background);
+    --ev-attendees-panel-top-border: 1px solid var(--amx-color-border);
 
     /* ---------- Step titles (Your information, Congratulations) ---------- */
     --ev-step-heading-font: var(--amx-font-heading);
@@ -49,11 +49,11 @@
     --ev-payment-event-label-color: var(--amx-color-accent);
     --ev-checkbox-background: var(--amx-color-surface-darkest);
     --ev-checkbox-tick-color: var(--amx-color-accent);
-    --ev-stripe-name-color: var(--amx-color-text-inverse);
+    --ev-stripe-name-color: var(--ev-modal-text-color);
 
     /* ---------- Congratulations ---------- */
     --ev-congrats-detail-value-color: var(--amx-color-accent);
-    --ev-congrats-detail-label-color: var(--amx-color-text-inverse);
+    --ev-congrats-detail-label-color: var(--ev-modal-text-color);
     --ev-add-to-calendar-card-background: var(--amx-button-background);
     --ev-add-to-calendar-card-text-color: var(--amx-button-text-color);
 }
@@ -72,9 +72,9 @@
 
 /* Small buttons in the calendar (e.g. "Today", view switchers) */
 .amelia-v2-booking #amelia-container .am-button.am-button--small {
-    background: var(--amx-button-background) !important;
-    color: var(--amx-button-text-color) !important;
-    font-family: var(--amx-button-font) !important;
+    background: var(--amx-button-background, var(--am-c-btn-prim)) !important;
+    color: var(--amx-button-text-color, var(--am-c-btn-prim-text)) !important;
+    font-family: var(--amx-button-font, var(--am-font-family)) !important;
     font-size: var(--amx-button-font-size-small) !important;
     font-weight: var(--amx-button-font-weight) !important;
     padding: var(--amx-button-padding) !important;
@@ -84,23 +84,20 @@
     letter-spacing: var(--amx-button-letter-spacing) !important;
 }
 
-/* Each event block shown on a calendar day */
-.amelia-v2-booking #amelia-container .am-ecs .am-evt-block {
-    background: var(--ev-calendar-event-background) !important;
-}
+/* Event blocks keep the colour set on each event in Amelia. To give every
+   event the same colour, see "Single colour for calendar events" in the
+   OPTIONAL EXTRAS at the bottom of this file. */
 
 /* Start time inside an event block */
 .amelia-v2-booking #amelia-container .am-ecs .am-evt-time {
     font-size: var(--ev-calendar-event-time-font-size) !important;
     font-weight: var(--amx-font-weight-body) !important;
-    color: var(--ev-calendar-event-text-color) !important;
 }
 
 /* Event name inside an event block */
 .amelia-v2-booking #amelia-container .am-ecs .am-evt-text {
     font-size: var(--ev-calendar-event-name-font-size) !important;
     font-weight: var(--amx-font-weight-body) !important;
-    color: var(--ev-calendar-event-text-color) !important;
 }
 
 /* Text in the filter dropdowns above the calendar */
@@ -117,11 +114,37 @@
    modal at the end of <body>. This selector affects every Element Plus
    dialog on the page, which on most sites is only Amelia's. */
 .el-dialog__body {
-    background-color: var(--ev-modal-background) !important;
+    background-color: var(--ev-modal-background, var(--am-c-main-bgr)) !important;
     border: var(--ev-modal-border) !important;
     border-radius: var(--ev-modal-border-radius) !important;
     box-shadow: var(--ev-modal-shadow) !important;
     margin: 1px !important; /* stops the border being clipped by the dialog edge */
+}
+
+/* Text colour for everything inside the popup that doesn't have its own
+   colour variable. Keeps text readable whatever --ev-modal-background is.
+   Inactive tabs only, so the active tab keeps Amelia's highlight. */
+.amelia-v2-booking #amelia-container .am-ec__info-name,
+.amelia-v2-booking #amelia-container .am-ec__info-location,
+.amelia-v2-booking #amelia-container .am-eli .am-eli__main .el-tabs__item:not(.is-active),
+.amelia-v2-booking #amelia-container .am-eli .am-eli__timetable-title,
+.amelia-v2-booking #amelia-container .am-eli__description-title,
+.amelia-v2-booking #amelia-container .am-eli__organizer-name,
+.amelia-v2-booking #amelia-container .am-eli__organizer-rank,
+.amelia-v2-booking #amelia-container .am-elf__bringing-heading,
+.amelia-v2-booking #amelia-container .am-el__header-inner__title,
+.amelia-v2-booking #amelia-container .am-elfci__form .am-elfci__item .el-form-item__label,
+.amelia-v2-booking #amelia-container .am-payments__heading,
+.amelia-v2-booking #amelia-container .am-pei__segment-sub p,
+.amelia-v2-booking #amelia-container .am-pei__info span:not(:is(button span)),
+.amelia-v2-booking #amelia-container .am-payments__full .el-checkbox__label,
+.amelia-v2-booking #amelia-container .am-fs__payment-stripe__card p,
+.amelia-v2-booking #amelia-container .am-fs__payment-stripe__address p,
+.amelia-v2-booking #amelia-container .am-fs__payment-stripe .am-fs__payment-stripe__policy p,
+.amelia-v2-booking #amelia-container .am-congrats__main-heading,
+.amelia-v2-booking #amelia-container .am-congrats__info-title,
+.amelia-v2-booking #amelia-container .am-atc-event > p {
+    color: var(--ev-modal-text-color, var(--am-c-main-text)) !important;
 }
 
 /* Match the inner container's corners to the modal's rounded corners */
@@ -136,7 +159,7 @@
 
 /* Event name at the top of the modal */
 .amelia-v2-booking #amelia-container .am-ec__info-name {
-    font-family: var(--ev-event-name-font) !important;
+    font-family: var(--ev-event-name-font, var(--am-font-family)) !important;
     font-size: var(--ev-event-name-font-size) !important;
     line-height: var(--amx-heading-line-height) !important;
 }
@@ -148,7 +171,7 @@
 
 /* "Open" / "Closed" / "Full" availability label */
 .amelia-v2-booking #amelia-container .am-ec__info-availability {
-    color: var(--ev-availability-color) !important;
+    color: var(--ev-availability-color, var(--am-c-primary)) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }
 
@@ -167,7 +190,7 @@
 .amelia-v2-booking #amelia-container .am-eli .am-eli__timetable-main > * {
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--ev-modal-text-color) !important;
+    color: var(--ev-modal-text-color, var(--am-c-main-text)) !important;
 }
 
 /* "Description" heading */
@@ -180,7 +203,7 @@
 .amelia-v2-booking #amelia-container .am-eli__description-text {
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--ev-modal-text-color) !important;
+    color: var(--ev-modal-text-color, var(--am-c-main-text)) !important;
 }
 
 /* Paragraphs inside the description (from the rich-text editor) */
@@ -193,12 +216,12 @@
 .amelia-v2-booking #amelia-container .am-eli__description-text.ql-description strong {
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--ev-description-highlight-color) !important;
+    color: var(--ev-description-highlight-color, var(--am-c-primary)) !important;
 }
 
 /* Organiser's name */
 .amelia-v2-booking #amelia-container .am-eli__organizer-name {
-    font-family: var(--ev-organiser-name-font) !important;
+    font-family: var(--ev-organiser-name-font, var(--am-font-family)) !important;
     text-transform: var(--ev-organiser-name-text-transform) !important;
     font-size: var(--amx-font-size-label) !important;
 }
@@ -212,7 +235,7 @@
 /* Slide-up panel for choosing how many people are attending.
    Width and offsets keep it inside the modal's border. */
 .amelia-v2-booking #amelia-container .am-slide-popup__block-inner {
-    background: var(--ev-attendees-panel-background) !important;
+    background: var(--ev-attendees-panel-background, var(--am-c-main-bgr)) !important;
     border-top: var(--ev-attendees-panel-top-border) !important;
     width: calc(100% - 4px) !important;
     bottom: 2px !important;
@@ -234,7 +257,7 @@
 
 /* Step title, e.g. "Your information" */
 .amelia-v2-booking #amelia-container .am-el__header-inner__title {
-    font-family: var(--ev-step-heading-font) !important;
+    font-family: var(--ev-step-heading-font, var(--am-font-family)) !important;
     font-size: var(--ev-step-heading-font-size) !important;
     line-height: var(--amx-heading-line-height) !important;
 }
@@ -258,7 +281,7 @@
 
 /* "Event" label in the booking summary */
 .amelia-v2-booking #amelia-container .am-pei__segment-info span {
-    color: var(--ev-payment-event-label-color) !important;
+    color: var(--ev-payment-event-label-color, var(--am-c-primary)) !important;
 }
 
 /* Number of attendees line in the summary */
@@ -287,12 +310,12 @@
 
 /* Checkbox box */
 .amelia-v2-booking #amelia-container .am-checkbox-wrapper .el-checkbox__inner {
-    background: var(--ev-checkbox-background) !important;
+    background: var(--ev-checkbox-background, var(--am-c-inp-bgr)) !important;
 }
 
 /* Checkbox tick (drawn with a border, hence border-color) */
 .amelia-v2-booking #amelia-container .am-checkbox-wrapper .el-checkbox__inner::after {
-    border-color: var(--ev-checkbox-tick-color) !important;
+    border-color: var(--ev-checkbox-tick-color, var(--am-c-primary)) !important;
 }
 
 /* "I want to pay the full amount" text */
@@ -316,7 +339,7 @@
 /* The word "Stripe" inside the policy text */
 .amelia-v2-booking #amelia-container .am-fs__payment-stripe .am-fs__payment-stripe__policy span {
     font-weight: var(--amx-font-weight-body) !important;
-    color: var(--ev-stripe-name-color) !important;
+    color: var(--ev-stripe-name-color, var(--am-c-main-text)) !important;
 }
 
 
@@ -326,7 +349,7 @@
 
 /* "Congratulations" heading */
 .amelia-v2-booking #amelia-container .am-congrats__main-heading {
-    font-family: var(--ev-step-heading-font) !important;
+    font-family: var(--ev-step-heading-font, var(--am-font-family)) !important;
     font-size: var(--ev-step-heading-font-size) !important;
     line-height: var(--amx-heading-line-height) !important;
 }
@@ -336,7 +359,7 @@
     margin-top: 20px !important;
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--ev-modal-text-color) !important;
+    color: var(--ev-modal-text-color, var(--am-c-main-text)) !important;
 }
 
 /* "About the event" heading */
@@ -349,14 +372,14 @@
 .amelia-v2-booking #amelia-container .am-congrats__info-item__label {
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--ev-congrats-detail-label-color) !important;
+    color: var(--ev-congrats-detail-label-color, var(--am-c-main-text)) !important;
 }
 
 /* Detail values, right column */
 .amelia-v2-booking #amelia-container .am-congrats__info-item__value {
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--ev-congrats-detail-value-color) !important;
+    color: var(--ev-congrats-detail-value-color, var(--am-c-primary)) !important;
 }
 
 /* "Add to calendar" intro text */
@@ -367,7 +390,7 @@
 
 /* Each "Add to calendar" card */
 .amelia-v2-booking #amelia-container .am-atc-event-cals-card {
-    background: var(--ev-add-to-calendar-card-background) !important;
+    background: var(--ev-add-to-calendar-card-background, var(--am-c-btn-prim)) !important;
     border: var(--amx-button-border) !important;
     border-radius: var(--amx-button-border-radius) !important;
 }
@@ -376,12 +399,12 @@
 .amelia-v2-booking #amelia-container .am-atc-event-cals-card p {
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
-    color: var(--ev-add-to-calendar-card-text-color) !important;
+    color: var(--ev-add-to-calendar-card-text-color, var(--am-c-btn-prim-text)) !important;
 }
 
 /* Icon inside each card */
 .amelia-v2-booking #amelia-container .am-atc-event-cals-card div span {
-    color: var(--ev-add-to-calendar-card-text-color) !important;
+    color: var(--ev-add-to-calendar-card-text-color, var(--am-c-btn-prim-text)) !important;
 }
 
 
@@ -411,6 +434,19 @@
 
 .amelia-v2-booking #amelia-container .am-ecs__main {
     width: 100% !important;
+}
+*/
+
+/* Single colour for calendar events: every event block uses the dark
+   surface colour with light text, instead of each event's own colour.
+
+.amelia-v2-booking #amelia-container .am-ecs .am-evt-block {
+    background: var(--ev-calendar-event-background, #1f2933) !important;
+}
+
+.amelia-v2-booking #amelia-container .am-ecs .am-evt-time,
+.amelia-v2-booking #amelia-container .am-ecs .am-evt-text {
+    color: var(--ev-calendar-event-text-color, #ffffff) !important;
 }
 */
 

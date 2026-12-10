@@ -20,8 +20,9 @@
     --cp-sign-in-text-color: var(--amx-color-text);
 
     /* ---------- Appointment cards ---------- */
-    --cp-card-header-background: var(--amx-color-surface-dark);
-    --cp-card-details-background: var(--amx-color-surface-dark);
+    --cp-card-header-background: var(--amx-color-surface);
+    --cp-card-details-background: var(--amx-color-surface);
+    --cp-card-text-color: var(--amx-color-text);
     --cp-service-name-color: var(--amx-color-accent);
     --cp-date-dot-color: var(--amx-color-accent);
     --cp-approved-badge-background: var(--amx-color-accent);
@@ -30,7 +31,8 @@
     --cp-employee-name-text-transform: var(--amx-person-name-text-transform);
 
     /* ---------- Popovers (employee info, reschedule/cancel menu) ---------- */
-    --cp-popover-background: var(--amx-color-surface-dark);
+    --cp-popover-background: var(--amx-color-surface);
+    --cp-popover-text-color: var(--amx-color-text);
     --cp-popover-border: 1px solid var(--amx-color-accent);
     --cp-popover-shadow: var(--amx-container-shadow);
     --cp-popover-heading-font-size: var(--amx-font-size-heading-medium);
@@ -46,7 +48,7 @@
 
 /* "Sign in" title */
 .amelia-v2-booking #amelia-container .am-asi__header {
-    font-family: var(--cp-heading-font) !important;
+    font-family: var(--cp-heading-font, var(--am-font-family)) !important;
     font-size: var(--cp-heading-font-size) !important;
     line-height: var(--amx-heading-line-height) !important;
 }
@@ -55,7 +57,7 @@
 .amelia-v2-booking #amelia-container .am-asi__text {
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
-    color: var(--cp-sign-in-text-color) !important;
+    color: var(--cp-sign-in-text-color, var(--am-c-main-text)) !important;
 }
 
 /* "Email" / "Password" labels */
@@ -77,7 +79,7 @@
 
 /* Page title, e.g. "Appointments" */
 .amelia-v2-booking #amelia-container .am-caph__text {
-    font-family: var(--cp-heading-font) !important;
+    font-family: var(--cp-heading-font, var(--am-font-family)) !important;
     font-size: var(--cp-heading-font-size) !important;
     line-height: var(--amx-heading-line-height) !important;
 }
@@ -109,48 +111,50 @@
 
 /* Dot next to that date */
 .amelia-v2-booking #amelia-container .am-capa__date::before {
-    background-color: var(--cp-date-dot-color) !important;
+    background-color: var(--cp-date-dot-color, var(--am-c-primary)) !important;
 }
 
 /* Collapsed card header (time, service, status) */
 .amelia-v2-booking #amelia-container .am-cc__heading-wrapper {
-    background: var(--cp-card-header-background) !important;
+    background: var(--cp-card-header-background, var(--am-c-main-bgr)) !important;
 }
 
 /* Expanded card body (duration, employee, price, ...) */
 .amelia-v2-booking #amelia-container .am-cc__content-inner {
-    background-color: var(--cp-card-details-background) !important;
+    background-color: var(--cp-card-details-background, var(--am-c-main-bgr)) !important;
 }
 
 /* Appointment time */
 .amelia-v2-booking #amelia-container .am-cc__time {
+    color: var(--cp-card-text-color, var(--am-c-main-text)) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }
 
 /* Service name */
 .amelia-v2-booking #amelia-container .am-cc__name {
-    color: var(--cp-service-name-color) !important;
+    color: var(--cp-service-name-color, var(--am-c-primary)) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }
 
 /* "Approved" status badge */
 .amelia-v2-booking #amelia-container .am-cc__status-approved {
-    color: var(--cp-approved-badge-text-color) !important;
-    background-color: var(--cp-approved-badge-background) !important;
+    color: var(--cp-approved-badge-text-color, var(--am-c-main-bgr)) !important;
+    background-color: var(--cp-approved-badge-background, var(--am-c-success)) !important;
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
 }
 
 /* Dot inside the "Approved" badge */
 .amelia-v2-booking #amelia-container .am-cc__status-approved::before {
-    background-color: var(--cp-approved-badge-text-color) !important;
+    background-color: var(--cp-approved-badge-text-color, var(--am-c-main-bgr)) !important;
 }
 
 /* Detail values in the expanded card (duration, price, ...) */
 .amelia-v2-booking #amelia-container .am-cc__data-text {
-    font-family: var(--amx-font-body) !important;
+    color: var(--cp-card-text-color, var(--am-c-main-text)) !important;
+    font-family: var(--amx-font-body, var(--am-font-family)) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }
@@ -158,7 +162,7 @@
 /* Employee name: the detail item with a tooltip trigger. Declared after the
    rule above so it wins on font-family and size. */
 .amelia-v2-booking #amelia-container .am-cc__data.el-tooltip__trigger .am-cc__data-text {
-    font-family: var(--cp-employee-name-font) !important;
+    font-family: var(--cp-employee-name-font, var(--am-font-family)) !important;
     text-transform: var(--cp-employee-name-text-transform) !important;
     font-size: var(--amx-font-size-label) !important;
 }
@@ -173,20 +177,22 @@
 
 /* Popover box: employee info and the reschedule/cancel menu */
 .el-popover.el-popper {
-    background: var(--cp-popover-background) !important;
+    background: var(--cp-popover-background, var(--am-c-main-bgr)) !important;
     border: var(--cp-popover-border) !important;
     box-shadow: var(--cp-popover-shadow) !important;
 }
 
 /* "Reschedule" / "Cancel" options in the menu */
 .el-popper .am-cc__edit-text {
+    color: var(--cp-popover-text-color, var(--am-c-main-text)) !important;
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
 }
 
 /* Employee popover heading */
 .el-popover .am-cc__popover-heading {
-    font-family: var(--cp-heading-font) !important;
+    color: var(--cp-popover-text-color, var(--am-c-main-text)) !important;
+    font-family: var(--cp-heading-font, var(--am-font-family)) !important;
     font-size: var(--cp-popover-heading-font-size) !important;
     font-weight: var(--amx-font-weight-body) !important;
     line-height: var(--amx-heading-line-height) !important;
@@ -195,13 +201,15 @@
 
 /* Employee name in the popover */
 .el-popover .am-cc__employee-name {
-    font-family: var(--cp-employee-name-font) !important;
+    color: var(--cp-popover-text-color, var(--am-c-main-text)) !important;
+    font-family: var(--cp-employee-name-font, var(--am-font-family)) !important;
     text-transform: var(--cp-employee-name-text-transform) !important;
     font-size: var(--amx-font-size-label) !important;
 }
 
 /* Employee bio in the popover */
 .el-popover .am-cc__employee-desc.ql-description p {
+    color: var(--cp-popover-text-color, var(--am-c-main-text)) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }
@@ -213,7 +221,7 @@
 
 /* "Date & time" title in the reschedule dialog */
 .amelia-v2-booking #amelia-container .am-csd__header-text {
-    font-family: var(--cp-heading-font) !important;
+    font-family: var(--cp-heading-font, var(--am-font-family)) !important;
     font-size: var(--cp-heading-font-size) !important;
     font-weight: var(--amx-font-weight-body) !important;
     line-height: var(--amx-heading-line-height) !important;

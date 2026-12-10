@@ -31,9 +31,11 @@ Supported forms (Amelia 2.0):
 
 ## How the styling works
 
+The plugin works alongside Amelia → Customize rather than replacing it. Colours and fonts follow what you set in the customiser until you choose to override them; the plugin adds sizes, button shape, borders, shadows and layout options on top, and reaches the parts the customiser can't.
+
 The stylesheets in [`assets/css`](assets/css) are built on CSS variables in two layers:
 
-1. **Brand tokens** (`--amx-…`) in `00-amelia-brand-tokens.css`: your palette, fonts and button style. The Brand settings on the settings page set these.
+1. **Brand tokens** (`--amx-…`) in `00-amelia-brand-tokens.css`: your palette, fonts and button style. Colour and font tokens are off by default, so Amelia's customiser settings apply; the Brand settings on the settings page switch them on.
 2. **Form variables** (`--sb-…` step booking, `--ev-…` events, `--el-…` events list, `--cp-…` customer panel) at the top of each form's stylesheet. Each points at a brand token by default, so you can override one part of one form without touching the rest.
 
 To change a form variable, add it to the Custom CSS box:

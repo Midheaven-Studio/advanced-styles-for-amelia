@@ -39,8 +39,8 @@ final class Settings {
 	 *   description   Help text under the field (optional).
 	 *   default       Value used until the user saves something else.
 	 *   css_variable  Brand fields only: the --amx- token this field overrides.
-	 *   placeholder   Brand fields only: the stylesheet's own default, shown
-	 *                 greyed out so people know what an empty field means.
+	 *   placeholder   Brand fields only: what an empty field means (usually
+	 *                 Amelia's own setting), shown greyed out.
 	 *   choices       Select fields only: value => label.
 	 *
 	 * @return array<string, array{title: string, description: string, fields: array<string, array<string, mixed>>}>
@@ -84,22 +84,22 @@ final class Settings {
 
 			'brand'           => array(
 				'title'       => __( 'Brand', 'advanced-styles-for-amelia' ),
-				'description' => __( 'Leave a field empty to keep the stylesheet default (shown in grey). Background colours for the main form and sidebar are still set in Amelia → Customize, so pick text colours that read well on those.', 'advanced-styles-for-amelia' ),
+				'description' => __( 'Colours and fonts follow Amelia → Customize until you fill a field in. Fill one in to override Amelia\'s setting everywhere, including the parts the customiser can\'t reach. Sizes and button shape here are added on top of the customiser.', 'advanced-styles-for-amelia' ),
 				'fields'      => array(
 					'colour_text'                 => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
 						'label'        => __( 'Text', 'advanced-styles-for-amelia' ),
 						'description'  => __( 'Main text on the form background.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-text',
-						'placeholder'  => '#1f2933',
+						'placeholder'  => '',
 						'default'      => '',
 					),
 					'colour_text_inverse'         => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
 						'label'        => __( 'Text on dark areas', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'Sidebar, footer, popups and event blocks.', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'Sidebar headings.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-text-inverse',
-						'placeholder'  => '#f5f7fa',
+						'placeholder'  => '',
 						'default'      => '',
 					),
 					'colour_accent'               => array(
@@ -107,23 +107,23 @@ final class Settings {
 						'label'        => __( 'Accent', 'advanced-styles-for-amelia' ),
 						'description'  => __( 'Prices, availability, highlights and ticks.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-accent',
-						'placeholder'  => '#2563eb',
+						'placeholder'  => '',
 						'default'      => '',
 					),
-					'colour_accent_strong'        => array(
+					'colour_surface'              => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
-						'label'        => __( 'Borders', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'Borders around the form and popups.', 'advanced-styles-for-amelia' ),
-						'css_variable' => '--amx-color-accent-strong',
-						'placeholder'  => '#1e40af',
+						'label'        => __( 'Popup and card background', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'Event popup, footer bar, appointment cards and popovers. Text here uses the Text colour above, so keep the two readable together.', 'advanced-styles-for-amelia' ),
+						'css_variable' => '--amx-color-surface',
+						'placeholder'  => '',
 						'default'      => '',
 					),
 					'colour_surface_dark'         => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
 						'label'        => __( 'Dark background', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'Footer bar, popups, event blocks and appointment cards.', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'Cart icon, and calendar events when "Single colour for calendar events" is on.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-surface-dark',
-						'placeholder'  => '#1f2933',
+						'placeholder'  => '',
 						'default'      => '',
 					),
 					'colour_surface_darkest'      => array(
@@ -131,22 +131,22 @@ final class Settings {
 						'label'        => __( 'Darkest background', 'advanced-styles-for-amelia' ),
 						'description'  => __( 'Checkboxes and package price badges.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-surface-darkest',
-						'placeholder'  => '#111827',
+						'placeholder'  => '',
 						'default'      => '',
 					),
 					'button_background'           => array(
 						'type'         => self::FIELD_TYPE_CSS_VALUE,
 						'label'        => __( 'Button background', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'A colour, a gradient such as linear-gradient(135deg, #b87333, #e0a96d), or an image such as url("/wp-content/uploads/texture.jpg") center / cover. Empty uses the accent colour.', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'A colour, a gradient such as linear-gradient(135deg, #b87333, #e0a96d), or an image such as url("/wp-content/uploads/texture.jpg") center / cover. Empty uses Amelia\'s primary button colour.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-button-background',
-						'placeholder'  => 'var(--amx-color-accent)',
+						'placeholder'  => __( 'Amelia button colour', 'advanced-styles-for-amelia' ),
 						'default'      => '',
 					),
 					'button_text_colour'          => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
 						'label'        => __( 'Button text', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-button-text-color',
-						'placeholder'  => '#ffffff',
+						'placeholder'  => '',
 						'default'      => '',
 					),
 					'button_text_transform'       => array(
@@ -179,16 +179,16 @@ final class Settings {
 					'font_heading'                => array(
 						'type'         => self::FIELD_TYPE_CSS_VALUE,
 						'label'        => __( 'Heading font', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'A font your site already loads, e.g. "Playfair Display", serif. Empty uses your theme\'s font.', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'A font your site already loads, e.g. "Playfair Display", serif. Empty uses the font set in Amelia → Customize.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-font-heading',
-						'placeholder'  => 'inherit',
+						'placeholder'  => __( 'Amelia font', 'advanced-styles-for-amelia' ),
 						'default'      => '',
 					),
 					'font_body'                   => array(
 						'type'         => self::FIELD_TYPE_CSS_VALUE,
 						'label'        => __( 'Body font', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-font-body',
-						'placeholder'  => 'inherit',
+						'placeholder'  => __( 'Amelia font', 'advanced-styles-for-amelia' ),
 						'default'      => '',
 					),
 					'font_person_name'            => array(
@@ -196,7 +196,7 @@ final class Settings {
 						'label'        => __( 'Font for people\'s names', 'advanced-styles-for-amelia' ),
 						'description'  => __( 'Employee and event organiser names.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-font-person-name',
-						'placeholder'  => 'inherit',
+						'placeholder'  => __( 'Amelia font', 'advanced-styles-for-amelia' ),
 						'default'      => '',
 					),
 				),
@@ -210,6 +210,12 @@ final class Settings {
 						'type'        => self::FIELD_TYPE_CHECKBOX,
 						'label'       => __( 'Full-width events calendar', 'advanced-styles-for-amelia' ),
 						'description' => __( 'Hides the events calendar sidebar so the calendar fills the space.', 'advanced-styles-for-amelia' ),
+						'default'     => false,
+					),
+					'single_colour_calendar_events'        => array(
+						'type'        => self::FIELD_TYPE_CHECKBOX,
+						'label'       => __( 'Single colour for calendar events', 'advanced-styles-for-amelia' ),
+						'description' => __( 'Every event on the calendar uses the Dark background colour with light text, instead of each event\'s own colour.', 'advanced-styles-for-amelia' ),
 						'default'     => false,
 					),
 					'hide_events_calendar_month_arrows'    => array(
