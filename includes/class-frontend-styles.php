@@ -19,9 +19,9 @@
  * "Load on every page" in the settings skips both checks.
  *
  * LOAD ORDER
- *   brand tokens → form stylesheets → brand overrides from settings
- *   (inline, straight after the tokens) → layout extras and custom CSS
- *   (inline, last).
+ *   brand tokens → form stylesheets → add-on stylesheets → brand overrides
+ *   from settings (inline, straight after the tokens) → layout extras,
+ *   add-on CSS and custom CSS (inline, last).
  *
  * @package Midheaven\AdvancedStylesForAmelia
  */
@@ -209,7 +209,42 @@ final class Frontend_Styles {
 			$all_enqueued_handles[] = $stylesheet_handle;
 		}
 
-		$final_overrides_css = $this->build_layout_extras_css() . $this->get_custom_css();
+		/**
+		 * Filters extra stylesheets to load after the form stylesheets, e.g.
+		 * from a Pro add-on. Each item: handle, src (full URL) and version.
+		 * They load after the brand tokens, so they can use every variable.
+		 *
+		 * @param array<int, array{handle: string, src: string, version?: string}> $extra_stylesheets
+		 * @param Settings $plugin_settings
+		 */
+		$extra_stylesheets = (array) apply_filters( 'advanced_styles_for_amelia_extra_stylesheets', array(), $this->plugin_settings );
+
+		foreach ( $extra_stylesheets as $extra_stylesheet ) {
+			if ( empty( $extra_stylesheet['handle'] ) || empty( $extra_stylesheet['src'] ) ) {
+				continue;
+			}
+
+			wp_enqueue_style(
+				(string) $extra_stylesheet['handle'],
+				(string) $extra_stylesheet['src'],
+				array( self::BRAND_TOKENS_HANDLE ),
+				isset( $extra_stylesheet['version'] ) ? (string) $extra_stylesheet['version'] : PLUGIN_VERSION
+			);
+
+			$all_enqueued_handles[] = (string) $extra_stylesheet['handle'];
+		}
+
+		/**
+		 * Filters CSS added after the layout extras and before the user's
+		 * Custom CSS, so add-ons can generate CSS from their settings and the
+		 * user's own CSS still wins.
+		 *
+		 * @param string   $extra_css
+		 * @param Settings $plugin_settings
+		 */
+		$extra_css = (string) apply_filters( 'advanced_styles_for_amelia_extra_css', '', $this->plugin_settings );
+
+		$final_overrides_css = $this->build_layout_extras_css() . $extra_css . $this->get_custom_css();
 
 		if ( '' !== $final_overrides_css ) {
 			// A handle with no file, used only to print inline CSS after
@@ -218,6 +253,14 @@ final class Frontend_Styles {
 			wp_enqueue_style( self::FINAL_OVERRIDES_HANDLE );
 			wp_add_inline_style( self::FINAL_OVERRIDES_HANDLE, $final_overrides_css );
 		}
+
+		/**
+		 * Fires once the styles are enqueued, e.g. for an add-on to load fonts.
+		 *
+		 * @param string[] $all_enqueued_handles
+		 * @param Settings $plugin_settings
+		 */
+		do_action( 'advanced_styles_for_amelia_styles_enqueued', $all_enqueued_handles, $this->plugin_settings );
 	}
 
 	/**

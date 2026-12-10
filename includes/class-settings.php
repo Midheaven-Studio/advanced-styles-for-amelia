@@ -46,7 +46,7 @@ final class Settings {
 	 * @return array<string, array{title: string, description: string, fields: array<string, array<string, mixed>>}>
 	 */
 	public function get_settings_sections(): array {
-		return array(
+		$settings_sections = array(
 
 			'forms_to_style'  => array(
 				'title'       => __( 'Forms to style', 'advanced-styles-for-amelia' ),
@@ -266,6 +266,21 @@ final class Settings {
 				),
 			),
 		);
+
+		/**
+		 * Filters the settings page sections and their fields. Add-ons such as
+		 * a Pro version add their own sections or fields here. Their values
+		 * are saved in the same option, sanitised by field type, and any field
+		 * with a css_variable is written to the :root override block on the
+		 * front end automatically.
+		 *
+		 * For a field type not listed in the FIELD_TYPE_* constants, also hook
+		 * advanced_styles_for_amelia_sanitise_field and
+		 * advanced_styles_for_amelia_render_field.
+		 *
+		 * @param array<string, array{title: string, description: string, fields: array<string, array<string, mixed>>}> $settings_sections
+		 */
+		return (array) apply_filters( 'advanced_styles_for_amelia_settings_sections', $settings_sections );
 	}
 
 	/**
@@ -373,6 +388,20 @@ final class Settings {
 				case self::FIELD_TYPE_CSS_CODE:
 					$sanitised_values[ $field_id ] = self::sanitise_css_code( (string) $submitted_value );
 					break;
+
+				default:
+					/**
+					 * Sanitises a field of a type added by an add-on. Without a
+					 * callback the value is discarded, so nothing unchecked is
+					 * ever saved.
+					 *
+					 * @param mixed                $sanitised_value  Default ''.
+					 * @param mixed                $submitted_value  Raw submitted value.
+					 * @param array<string, mixed> $field_definition
+					 * @param string               $field_id
+					 */
+					$sanitised_values[ $field_id ] = apply_filters( 'advanced_styles_for_amelia_sanitise_field', '', $submitted_value, $field_definition, $field_id );
+					break;
 			}
 		}
 
@@ -381,11 +410,16 @@ final class Settings {
 		return $sanitised_values;
 	}
 
+	/*
+	 * The sanitisers below are public so add-ons can reuse them for their
+	 * own field types.
+	 */
+
 	/**
 	 * Accepts hex colours and rgb()/rgba()/hsl()/hsla() values. Anything else
 	 * is discarded, which means "use the stylesheet default".
 	 */
-	private static function sanitise_colour( string $submitted_colour ): string {
+	public static function sanitise_colour( string $submitted_colour ): string {
 		$submitted_colour = trim( $submitted_colour );
 
 		$hex_colour_pattern      = '/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i';
@@ -402,7 +436,7 @@ final class Settings {
 	 * For free-text values such as fonts, gradients and url() backgrounds.
 	 * Removes characters that could end the declaration or the <style> tag.
 	 */
-	private static function sanitise_single_css_value( string $submitted_css_value ): string {
+	public static function sanitise_single_css_value( string $submitted_css_value ): string {
 		$css_value_without_tags = wp_strip_all_tags( $submitted_css_value );
 		$characters_that_could_break_out = array( ';', '{', '}', '<', '>', '\\' );
 
@@ -413,7 +447,7 @@ final class Settings {
 	 * For the custom CSS box. Full CSS is allowed, but HTML is stripped so the
 	 * code can't close the <style> tag it's printed in.
 	 */
-	private static function sanitise_css_code( string $submitted_css_code ): string {
+	public static function sanitise_css_code( string $submitted_css_code ): string {
 		$css_code_without_tags = wp_strip_all_tags( $submitted_css_code );
 
 		return trim( str_ireplace( '</style', '', $css_code_without_tags ) );

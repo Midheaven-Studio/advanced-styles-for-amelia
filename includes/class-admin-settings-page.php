@@ -141,6 +141,21 @@ final class Admin_Settings_Page {
 				</form>
 
 				<aside class="advanced-styles-for-amelia-settings__sidebar">
+					<?php
+					/**
+					 * Fires at the top of the settings page sidebar, e.g. for a
+					 * Pro add-on's licence box.
+					 */
+					do_action( 'advanced_styles_for_amelia_settings_sidebar' );
+
+					/**
+					 * Filters whether to show the "More for Amelia" card. A Pro
+					 * add-on can turn it off.
+					 *
+					 * @param bool $show_more_for_amelia_card
+					 */
+					if ( apply_filters( 'advanced_styles_for_amelia_show_more_for_amelia_card', true ) ) :
+						?>
 					<div class="advanced-styles-for-amelia-settings__card">
 						<h2><?php esc_html_e( 'More for Amelia', 'advanced-styles-for-amelia' ); ?></h2>
 						<p><?php esc_html_e( 'Made by Midheaven, a small studio building add-ons that extend Amelia, such as Event Package Manager for selling bundles of event places.', 'advanced-styles-for-amelia' ); ?></p>
@@ -150,6 +165,8 @@ final class Admin_Settings_Page {
 							</a>
 						</p>
 					</div>
+
+					<?php endif; ?>
 
 					<div class="advanced-styles-for-amelia-settings__card">
 						<h2><?php esc_html_e( 'Found a part you can\'t style?', 'advanced-styles-for-amelia' ); ?></h2>
@@ -242,6 +259,19 @@ final class Admin_Settings_Page {
 					esc_attr( $field_html_name ),
 					esc_textarea( (string) $saved_value )
 				);
+				break;
+
+			default:
+				/**
+				 * Renders a field of a type added by an add-on.
+				 *
+				 * @param string               $field_id
+				 * @param array<string, mixed> $field_definition
+				 * @param mixed                $saved_value
+				 * @param string               $field_html_name  Use as the input's name attribute.
+				 * @param string               $field_html_id    Use as the input's id attribute.
+				 */
+				do_action( 'advanced_styles_for_amelia_render_field', $field_id, $field_definition, $saved_value, $field_html_name, $field_html_id );
 				break;
 		}
 
