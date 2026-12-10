@@ -182,7 +182,12 @@ final class Frontend_Styles {
 
 		$stylesheets_folder_url = plugins_url( 'assets/css/', PLUGIN_MAIN_FILE );
 
-		wp_enqueue_style( self::BRAND_TOKENS_HANDLE, $stylesheets_folder_url . '00-amelia-brand-tokens.css', array(), PLUGIN_VERSION );
+		wp_enqueue_style(
+			self::BRAND_TOKENS_HANDLE,
+			$stylesheets_folder_url . '00-amelia-brand-tokens.css',
+			array(),
+			self::get_cache_busting_version( '00-amelia-brand-tokens.css' )
+		);
 
 		$brand_overrides_css = $this->build_brand_overrides_css();
 		if ( '' !== $brand_overrides_css ) {
@@ -194,7 +199,12 @@ final class Frontend_Styles {
 		foreach ( $enabled_form_stylesheets as $handle_suffix => $file_name ) {
 			$stylesheet_handle = 'advanced-styles-for-amelia-' . $handle_suffix;
 
-			wp_enqueue_style( $stylesheet_handle, $stylesheets_folder_url . $file_name, array( self::BRAND_TOKENS_HANDLE ), PLUGIN_VERSION );
+			wp_enqueue_style(
+				$stylesheet_handle,
+				$stylesheets_folder_url . $file_name,
+				array( self::BRAND_TOKENS_HANDLE ),
+				self::get_cache_busting_version( $file_name )
+			);
 
 			$all_enqueued_handles[] = $stylesheet_handle;
 		}
@@ -208,6 +218,18 @@ final class Frontend_Styles {
 			wp_enqueue_style( self::FINAL_OVERRIDES_HANDLE );
 			wp_add_inline_style( self::FINAL_OVERRIDES_HANDLE, $final_overrides_css );
 		}
+	}
+
+	/**
+	 * Version string added to each stylesheet URL (?ver=...). Includes the
+	 * file's last-modified time, so browsers and caches fetch the new file
+	 * whenever it changes, even if the plugin version number hasn't.
+	 */
+	private static function get_cache_busting_version( string $stylesheet_file_name ): string {
+		$stylesheet_path          = dirname( PLUGIN_MAIN_FILE ) . '/assets/css/' . $stylesheet_file_name;
+		$stylesheet_last_modified = file_exists( $stylesheet_path ) ? (string) filemtime( $stylesheet_path ) : '';
+
+		return '' === $stylesheet_last_modified ? PLUGIN_VERSION : PLUGIN_VERSION . '.' . $stylesheet_last_modified;
 	}
 
 	/**
