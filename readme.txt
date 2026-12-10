@@ -12,7 +12,7 @@ Style every part of the Amelia booking forms, not just the parts Amelia's custom
 
 == Description ==
 
-Amelia's customiser covers the main colours of its booking forms, but many parts can't be changed without writing CSS. Advanced Styles for Amelia adds brand settings and layout options that reach the rest.
+Amelia's customiser covers the main colours of its booking forms, but many parts can't be changed without writing CSS. Advanced Styles for Amelia works alongside the customiser: colours and fonts follow your customiser settings by default, and the plugin adds sizes, button shape, borders, layout options and overrides that reach the rest.
 
 * Brand settings for colours, fonts, buttons and corner rounding, applied across every Amelia 2.0 form at once.
 * Covers the sidebar, progress bar, package badges, event popup, payment summary, congratulations pages, customer panel popovers and more.
@@ -36,9 +36,9 @@ Advanced Styles for Amelia is an independent add-on, not affiliated with or endo
 
 Tick "Load on every page" under Forms to style. This covers forms placed somewhere the plugin can't detect, such as a custom template.
 
-= Where do I set the main form background colour? =
+= Does this replace Amelia's customiser? =
 
-In Amelia → Customize. This plugin styles the parts the customiser can't reach, so choose text colours here that read well on the backgrounds you set there.
+No. Colours and fonts follow what you set in Amelia → Customize. Fill in a Brand field only when you want to override Amelia's setting everywhere, including the parts the customiser can't reach.
 
 = Can I use a custom font? =
 

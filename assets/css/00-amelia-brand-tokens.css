@@ -3,9 +3,30 @@
    by Midheaven (midheaven.co.uk)
 
    Load this file FIRST. The other files (step booking, events, events list,
-   customer panel) all read their colours, fonts and button styles from the
-   variables below. Change your brand here once and it carries through every
-   Amelia form on the site.
+   customer panel) read their colours, fonts and button styles from the
+   variables below.
+
+   WORKS WITH AMELIA'S CUSTOMISER
+   ------------------------------
+   Colours and fonts follow what you set in Amelia → Customize by default.
+   The colour and font tokens below are switched off (commented out); while
+   they're off, every rule falls back to the matching Amelia setting:
+
+       Amelia → Customize setting      Amelia variable
+       Primary colour                  --am-c-primary
+       Main content background         --am-c-main-bgr
+       Main content heading text       --am-c-main-heading-text
+       Main content text               --am-c-main-text
+       Sidebar text                    --am-c-sb-text
+       Primary button / button text    --am-c-btn-prim / --am-c-btn-prim-text
+       Font                            --am-font-family
+
+   Uncomment a token only to override Amelia's setting everywhere these
+   sheets reach, including the parts the customiser can't.
+
+   What these sheets add on top of the customiser: sizes, weights, button
+   shape and padding, borders, shadows, corner rounding and the layout
+   extras. Those tokens are switched on below.
 
    HOW THE SYSTEM WORKS
    --------------------
@@ -14,13 +35,14 @@
 
    2. Component variables (top of each other file, prefixes --sb-, --ev-,
       --el-, --cp-)
-      Each one points at a brand token by default, e.g.
+      Each one points at a brand token, e.g.
           --sb-footer-background: var(--amx-color-surface);
-      Leave it alone to follow the brand, or give it its own value to
-      override just that one part of the form.
+      Give one its own value to override just that part of one form.
 
    3. Rules (below the variables in each file)
-      Every rule has a comment saying which part of the form it targets.
+      Every rule has a comment saying which part of the form it targets,
+      and a fallback to Amelia's own setting, e.g.
+          background-color: var(--sb-footer-background, var(--am-c-main-bgr));
       You shouldn't need to edit the rules, only the variables.
 
    WHY :root AND NOT .amelia-v2-booking?
@@ -29,55 +51,47 @@
    at the end of <body>, outside the booking form wrapper. Variables declared
    on the wrapper wouldn't reach them, so tokens live on :root. The --amx-
    prefix keeps them from clashing with your theme's own variables.
-
-   COLOURS: MATCH YOUR AMELIA CUSTOMISER
-   -------------------------------------
-   These sheets style what Amelia's customiser can't reach. Background colours
-   for the main form and sidebar still come from Amelia → Customize, so set
-   the text colours here to read well on whatever you chose there.
    ========================================================================== */
 
 /* FONTS
    To use a web font (Adobe Fonts, Google Fonts, self-hosted), load it in your
-   theme as you normally would, then put its family name in the font tokens
-   below. "inherit" means "use whatever font the surrounding page uses". */
+   theme as you normally would, then put its family name in a font token
+   below, e.g. "Playfair Display", serif. */
 
 :root {
 
-    /* ---------- Colours ---------- */
+    /* ---------- Colours: off = follow Amelia → Customize ---------- */
 
     /* Main text on the form's main background */
-    --amx-color-text: #1f2933;
+    /* --amx-color-text: #1f2933; */
 
-    /* Text on dark areas: sidebar headings and calendar event blocks */
-    --amx-color-text-inverse: #f5f7fa;
+    /* Text on dark areas: sidebar headings */
+    /* --amx-color-text-inverse: #f5f7fa; */
 
-    /* Light surface: popups, footer bar, appointment cards and popovers.
-       Pair with --amx-color-text. If you make this dark, make the text
-       token light (or use --amx-color-text-inverse) so text stays readable. */
-    --amx-color-surface: #ffffff;
+    /* Popups, footer bar, appointment cards and popovers */
+    /* --amx-color-surface: #ffffff; */
 
     /* Highlight colour: prices, availability, active states, ticks */
-    --amx-color-accent: #2563eb;
+    /* --amx-color-accent: #2563eb; */
 
-    /* Darker partner to the accent: borders and glows */
-    --amx-color-accent-strong: #1e40af;
+    /* Dark surfaces: cart icon, single-colour calendar events (layout extra) */
+    /* --amx-color-surface-dark: #1f2933; */
 
-    /* Dark surface: calendar event blocks, sidebar extras, small icons */
-    --amx-color-surface-dark: #1f2933;
+    /* Darkest surfaces: package price badges, checkboxes */
+    /* --amx-color-surface-darkest: #111827; */
 
-    /* Darkest surface: checkboxes, package price pills */
-    --amx-color-surface-darkest: #111827;
 
-    /* Border colour used around containers and modals */
-    --amx-color-border: var(--amx-color-accent-strong);
+    /* ---------- Borders and shadows (added by these sheets) ---------- */
+
+    --amx-color-border: rgba(0, 0, 0, 0.12);
 
 
     /* ---------- Typography ---------- */
 
-    --amx-font-heading: inherit;          /* Big titles ("Select service", "Congratulations") */
-    --amx-font-body: inherit;             /* Everything else */
-    --amx-font-person-name: inherit;      /* Employee and organiser names */
+    /* Fonts: off = follow the font set in Amelia → Customize */
+    /* --amx-font-heading: "Playfair Display", serif; */
+    /* --amx-font-body: inherit; */
+    /* --amx-font-person-name: inherit; */
 
     --amx-font-weight-body: 400;
     --amx-font-weight-strong: 600;
@@ -97,15 +111,17 @@
 
 
     /* ---------- Buttons ----------
-       --amx-button-background uses the `background` shorthand, so it accepts
-       a plain colour, a gradient, or an image:
-           var(--amx-color-accent)
+       Colours and font are off by default and follow Amelia's primary
+       button. --amx-button-background uses the `background` shorthand, so
+       it accepts a plain colour, a gradient, or an image:
+           #b87333
            linear-gradient(135deg, #b87333, #e0a96d)
            url("/wp-content/uploads/my-texture.jpg") center / cover        */
 
-    --amx-button-background: var(--amx-color-accent);
-    --amx-button-text-color: #ffffff;
-    --amx-button-font: var(--amx-font-body);
+    /* --amx-button-background: #2563eb; */
+    /* --amx-button-text-color: #ffffff; */
+    /* --amx-button-font: inherit; */
+
     --amx-button-font-size: 18px;
     --amx-button-font-size-small: 16px;   /* Smaller buttons in the event calendar */
     --amx-button-font-weight: 700;

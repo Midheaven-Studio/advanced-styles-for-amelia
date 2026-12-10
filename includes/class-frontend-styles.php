@@ -65,6 +65,7 @@ final class Frontend_Styles {
 	 */
 	private const LAYOUT_EXTRAS_CSS = array(
 		'hide_events_calendar_sidebar'        => '.amelia-v2-booking #amelia-container .am-ecs__side{display:none!important}.amelia-v2-booking #amelia-container .am-ecs__main{width:100%!important}',
+		'single_colour_calendar_events'       => '.amelia-v2-booking #amelia-container .am-ecs .am-evt-block{background:var(--ev-calendar-event-background,#1f2933)!important}.amelia-v2-booking #amelia-container .am-ecs .am-evt-time,.amelia-v2-booking #amelia-container .am-ecs .am-evt-text{color:var(--ev-calendar-event-text-color,#ffffff)!important}',
 		'hide_events_calendar_month_arrows'   => '.amelia-v2-booking #amelia-container .am-button.am-button--small.is-icon-only{display:none!important}',
 		'hide_event_spaces_left'              => '.amelia-v2-booking #amelia-container .am-ecs .am-evt-spots-left,.amelia-v2-booking #amelia-container .am-ec__info-capacity{display:none!important}',
 		'hide_event_popup_close_button'       => '.amelia-v2-booking #amelia-container .am-button.am-button--plain{display:none!important}',

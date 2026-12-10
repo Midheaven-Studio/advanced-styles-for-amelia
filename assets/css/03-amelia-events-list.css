@@ -14,5 +14,5 @@
 
 /* Price shown on each event card in the list */
 .amelia-v2-booking #amelia-container .am-ec__actions-price {
-    color: var(--el-event-price-color) !important;
+    color: var(--el-event-price-color, var(--am-c-primary)) !important;
 }
