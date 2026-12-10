@@ -1,0 +1,18 @@
+/* ==========================================================================
+   AMELIA ADVANCED STYLES: EVENTS LIST BOOKING FORM (2.0)
+   Shortcode: [ameliaeventslistbooking]
+   Requires: 00-amelia-brand-tokens.css loaded first
+
+   The events list opens the same booking modal as the events calendar, so
+   load 02-amelia-events-calendar.css too to style the modal, payment and
+   congratulations steps. This file only covers what's unique to the list.
+   ========================================================================== */
+
+:root {
+    --el-event-price-color: var(--amx-color-accent);
+}
+
+/* Price shown on each event card in the list */
+.amelia-v2-booking #amelia-container .am-ec__actions-price {
+    color: var(--el-event-price-color) !important;
+}

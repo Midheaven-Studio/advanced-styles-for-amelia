@@ -1,0 +1,341 @@
+/* ==========================================================================
+   AMELIA ADVANCED STYLES: STEP-BY-STEP BOOKING FORM (2.0)
+   Shortcode: [ameliastepbooking]
+   Requires: 00-amelia-brand-tokens.css loaded first
+
+   WHY ALL THE !important AND #amelia-container?
+   Amelia's own styles use selectors like
+   ".amelia-v2-booking #amelia-container .am-..." plus some inline styles from
+   the customiser. To win, these rules match that specificity and add
+   !important. It's heavy-handed, but it's the only reliable way to override
+   Amelia without editing the plugin.
+
+   FINDING OTHER PARTS
+   Right-click any part of the form → Inspect. Amelia class names start with
+   "am-". Copy the pattern of the rules below for anything not covered here.
+   ========================================================================== */
+
+:root {
+
+    /* ---------- Titles ---------- */
+    --sb-main-heading-font: var(--amx-font-heading);
+    --sb-main-heading-font-size: var(--amx-font-size-heading-large);
+    --sb-main-heading-font-size-mobile: var(--amx-font-size-heading-large-mobile);
+
+    /* ---------- Prices ---------- */
+    --sb-price-color: var(--amx-color-accent);
+
+    /* ---------- Sidebar ---------- */
+    --sb-sidebar-support-heading-font: var(--amx-font-heading);
+    --sb-sidebar-support-heading-font-size: var(--amx-font-size-heading-medium);
+    --sb-sidebar-support-heading-color: var(--amx-color-text-inverse);
+    --sb-sidebar-support-email-font-size: var(--amx-font-size-small);
+    --sb-sidebar-step-tick-background: var(--amx-button-background);
+
+    /* ---------- Progress bar (mobile / no-sidebar layouts) ---------- */
+    --sb-progress-bar-completed-background: var(--amx-button-background);
+
+    /* ---------- Packages ---------- */
+    --sb-package-price-pill-background: var(--amx-color-surface-darkest);
+    --sb-package-price-pill-text-color: var(--amx-color-accent);
+
+    /* ---------- Inputs ---------- */
+    --sb-input-text-font-size: var(--amx-font-size-body);
+
+    /* ---------- Main content and footer ----------
+       Extra bottom padding stops large buttons overlapping the content
+       above the footer. Reduce it if you use small buttons. */
+    --sb-main-content-padding: 32px 32px 80px 32px;
+    --sb-footer-background: var(--amx-color-surface-dark);
+    --sb-cart-plus-icon-background: var(--amx-color-surface-dark);
+    --sb-cart-plus-icon-color: var(--amx-color-accent);
+
+    /* ---------- Outer container ---------- */
+    --sb-container-border: var(--amx-container-border);
+    --sb-container-shadow: var(--amx-container-shadow);
+
+    /* ---------- Congratulations step ---------- */
+    --sb-congrats-heading-font: var(--amx-font-heading);
+    --sb-congrats-heading-font-size: var(--amx-font-size-heading-large);
+    --sb-congrats-heading-color: var(--amx-color-text);
+    --sb-congrats-heading-space-below: 32px;
+    --sb-congrats-text-color: var(--amx-color-text);
+    --sb-add-to-calendar-card-background: var(--amx-button-background);
+    --sb-add-to-calendar-card-text-color: var(--amx-button-text-color);
+}
+
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+/* Primary filled buttons: "Continue", "Book now", etc. */
+.amelia-v2-booking #amelia-container .am-button.am-button--filled {
+    background: var(--amx-button-background) !important;
+    color: var(--amx-button-text-color) !important;
+    font-family: var(--amx-button-font) !important;
+    font-size: var(--amx-button-font-size) !important;
+    font-weight: var(--amx-button-font-weight) !important;
+    padding: var(--amx-button-padding) !important;
+    border: var(--amx-button-border) !important;
+    border-radius: var(--amx-button-border-radius) !important;
+    text-transform: var(--amx-button-text-transform) !important;
+    letter-spacing: var(--amx-button-letter-spacing) !important;
+    box-shadow: var(--amx-button-shadow) !important;
+}
+
+/* Text-style buttons, e.g. the link to the customer panel on the final step.
+   Styled to match the filled buttons so all calls to action look the same. */
+.amelia-v2-booking #amelia-container .am-button.am-button--text {
+    background: var(--amx-button-background) !important;
+    color: var(--amx-button-text-color) !important;
+    font-family: var(--amx-button-font) !important;
+    font-size: var(--amx-button-font-size) !important;
+    font-weight: var(--amx-button-font-weight) !important;
+    padding: var(--amx-button-padding) !important;
+    border: var(--amx-button-border) !important;
+    border-radius: var(--amx-button-border-radius) !important;
+    text-transform: var(--amx-button-text-transform) !important;
+    letter-spacing: var(--amx-button-letter-spacing) !important;
+}
+
+
+/* ==========================================================================
+   SERVICE SELECTION STEP
+   ========================================================================== */
+
+/* Step title, e.g. "Select service" */
+.amelia-v2-booking #amelia-container .am-fs__main-heading-inner-title {
+    font-family: var(--sb-main-heading-font) !important;
+    font-size: var(--sb-main-heading-font-size) !important;
+    line-height: var(--amx-heading-line-height) !important;
+}
+
+/* Field labels above the dropdowns, e.g. "Service", "Employee" */
+.amelia-v2-booking #amelia-container .am-fs__init-form__label {
+    font-size: var(--amx-font-size-label) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Placeholder text inside empty dropdowns */
+.amelia-v2-booking #amelia-container .am-select .el-input__inner::placeholder {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* The selected value inside a dropdown while it's focused */
+.amelia-v2-booking #amelia-container .am-select .el-input__inner:focus,
+.amelia-v2-booking #amelia-container .am-select .el-input__inner:active {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Service names in the open dropdown list.
+   Not scoped to #amelia-container: the open list is rendered at the end of
+   <body>, outside the form. */
+.am-service-dropdown .am-select-service-name {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Service prices in the open dropdown list (also rendered outside the form) */
+.am-service-dropdown .am-select-service-price {
+    color: var(--sb-price-color) !important;
+}
+
+/* Category/service cascader (used when services are grouped into categories):
+   highlighted item label and price. Rendered outside the form. */
+.am-adv-select__popper .el-cascader-node.in-active-path .am-adv-select__item-label,
+.am-adv-select__popper .am-adv-select__item-price {
+    color: var(--sb-price-color) !important;
+}
+
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+
+/* Step names listed down the sidebar ("Service", "Date & Time", ...) */
+.amelia-v2-booking #amelia-container .am-fs-sb__step-heading {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Circle with a tick that appears next to each completed step */
+.amelia-v2-booking #amelia-container .am-fs-sb__step-checker .am-icon-check {
+    background: var(--sb-sidebar-step-tick-background) !important;
+}
+
+/* "Collapse menu" text at the bottom of the sidebar */
+.amelia-v2-booking #amelia-container .am-fs-sb__menu-text {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* "Get in touch" heading in the sidebar support block */
+.amelia-v2-booking #amelia-container .am-fs-sb__support-heading {
+    font-family: var(--sb-sidebar-support-heading-font) !important;
+    font-size: var(--sb-sidebar-support-heading-font-size) !important;
+    color: var(--sb-sidebar-support-heading-color) !important;
+    line-height: var(--amx-heading-line-height) !important;
+}
+
+/* Support email address under "Get in touch" */
+.amelia-v2-booking #amelia-container .am-fs-sb__support-email {
+    font-size: var(--sb-sidebar-support-email-font-size) !important;
+}
+
+
+/* ==========================================================================
+   PROGRESS BAR
+   Shown above the form on mobile, or on desktop when the sidebar is off.
+   ========================================================================== */
+
+/* The filled-in segments for steps already completed */
+.amelia-v2-booking #amelia-container .am-fs__main .am-progress-bar .am-passed-step {
+    background: var(--sb-progress-bar-completed-background) !important;
+}
+
+
+/* ==========================================================================
+   PACKAGES
+   ========================================================================== */
+
+/* Price "pill" badge on each package card */
+.amelia-v2-booking #amelia-container .am-fs__ps-pill {
+    background-color: var(--sb-package-price-pill-background) !important;
+    color: var(--sb-package-price-pill-text-color) !important;
+}
+
+/* Package name on each package card */
+.amelia-v2-booking #amelia-container .am-fs__ps-name {
+    font-size: var(--amx-font-size-label) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+
+/* ==========================================================================
+   YOUR INFORMATION STEP
+   ========================================================================== */
+
+/* Labels above the text fields ("First name", "Email", ...) */
+.amelia-v2-booking #amelia-container .am-fs__info-form__label {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Text typed into inputs and textareas, plus the phone-number field */
+.amelia-v2-booking #amelia-container .am-input-wrapper .am-input .el-input__inner:not([type=text-area]),
+.amelia-v2-booking #amelia-container .am-input-wrapper .am-textarea .el-input__inner:not([type=text-area]),
+.amelia-v2-booking #amelia-container .m-phone-number-input__input .m-input-wrapper-input label {
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--sb-input-text-font-size) !important;
+}
+
+
+/* ==========================================================================
+   MAIN CONTENT AREA AND FOOTER
+   ========================================================================== */
+
+/* Inner padding of the main panel */
+.amelia-v2-booking #amelia-container .am-fs__main-content {
+    padding: var(--sb-main-content-padding) !important;
+}
+
+/* Footer bar that holds the Back/Continue buttons */
+.amelia-v2-booking #amelia-container .am-fs__main-footer {
+    background-color: var(--sb-footer-background) !important;
+}
+
+/* "+" icon on the "Book another appointment" cart button */
+.amelia-v2-booking #amelia-container .am-fs__main-footer .am-button-cart .am-icon-plus {
+    background-color: var(--sb-cart-plus-icon-background) !important;
+    color: var(--sb-cart-plus-icon-color) !important;
+}
+
+/* Outer wrapper around the whole form (sidebar + main panel) */
+.amelia-v2-booking #amelia-container.am-fs__wrapper {
+    border: var(--sb-container-border) !important;
+    box-shadow: var(--sb-container-shadow) !important;
+}
+
+
+/* ==========================================================================
+   CONGRATULATIONS STEP
+   The nth-child selectors below depend on the order Amelia outputs these
+   elements. If an Amelia update moves things around, these are the first
+   rules to check.
+   ========================================================================== */
+
+/* "Congratulations" heading (2nd element in the block) */
+.amelia-v2-booking #amelia-container .am-fs__congrats-main > *:nth-child(2) {
+    font-family: var(--sb-congrats-heading-font) !important;
+    font-size: var(--sb-congrats-heading-font-size) !important;
+    color: var(--sb-congrats-heading-color) !important;
+    line-height: var(--amx-heading-line-height) !important;
+    margin-bottom: var(--sb-congrats-heading-space-below) !important;
+}
+
+/* "Appointment ID: ..." line (3rd element in the block) */
+.amelia-v2-booking #amelia-container .am-fs__congrats-main > *:nth-child(3) {
+    font-weight: var(--amx-font-weight-body) !important;
+    color: var(--sb-congrats-text-color) !important;
+}
+
+/* Booking summary (customer name, email, phone) */
+.amelia-v2-booking #amelia-container .am-fs__congrats-info-customer div span {
+    font-weight: var(--amx-font-weight-body) !important;
+    color: var(--sb-congrats-text-color) !important;
+}
+
+/* "Add to calendar" intro text */
+.amelia-v2-booking #amelia-container .am-fs-sb-cs > p {
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Each "Add to calendar" card (Google, Outlook, iCal, ...) */
+.amelia-v2-booking #amelia-container .am-fs-sb-cs-cals-card {
+    background: var(--sb-add-to-calendar-card-background) !important;
+    border: var(--amx-button-border) !important;
+    border-radius: var(--amx-button-border-radius) !important;
+}
+
+/* Icon and label inside each "Add to calendar" card */
+.amelia-v2-booking #amelia-container .am-fs-sb-cs-cals-card div span,
+.amelia-v2-booking #amelia-container .am-fs-sb-cs-cals-card p {
+    color: var(--sb-add-to-calendar-card-text-color) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+
+/* ==========================================================================
+   MOBILE
+   CSS variables can't be used inside @media conditions, so change the 500px
+   breakpoint here directly if you need to.
+   ========================================================================== */
+
+@media (max-width: 500px) {
+
+    /* Smaller step titles on phones */
+    .amelia-v2-booking #amelia-container .am-fs__main-heading-inner-title {
+        font-size: var(--sb-main-heading-font-size-mobile) !important;
+    }
+
+    /* Stack the footer buttons and centre them, so large buttons don't
+       squash side by side */
+    .amelia-v2-booking #amelia-container .am-fs__main-footer {
+        display: block !important;
+        text-align: center !important;
+    }
+
+    .amelia-v2-booking #amelia-container .am-button.am-button--filled {
+        margin: 8px 0 !important;
+    }
+}
+
+
+/* ==========================================================================
+   OPTIONAL EXTRAS: uncomment to use
+   ========================================================================== */
+
+/* Hide the default illustration on the congratulations step, e.g. to replace
+   it with your own image added elsewhere on the page.
+
+.amelia-v2-booking #amelia-container .am-fs__congrats-main img {
+    display: none !important;
+}
+*/
