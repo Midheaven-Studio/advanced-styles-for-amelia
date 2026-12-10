@@ -29,6 +29,16 @@ Supported forms (Amelia 2.0):
 2. In WordPress, go to **Plugins → Add New → Upload Plugin** and upload the zip.
 3. Activate it, then go to **Settings → Amelia Styles**.
 
+## Updates
+
+Once installed, the plugin updates like any other from **Plugins** or **Dashboard → Updates**. Updates come from Midheaven's update server (api.midheaven.co.uk), not the WordPress plugin directory. About twice a day the plugin sends the site's address and its installed version to that server; they're used only to deliver updates and count active installs. To turn checks off:
+
+```php
+add_filter( 'advanced_styles_for_amelia_check_for_updates', '__return_false' );
+```
+
+Install from a release zip rather than GitHub's "Download ZIP" where you can. A "Download ZIP" copy still updates: the updater keeps the plugin in whichever folder it's installed in.
+
 ## How the styling works
 
 The plugin works alongside Amelia → Customize rather than replacing it. Colours and fonts follow what you set in the customiser until you choose to override them; the plugin adds sizes, button shape, borders, shadows and layout options on top, and reaches the parts the customiser can't.

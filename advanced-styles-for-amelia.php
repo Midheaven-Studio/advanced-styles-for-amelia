@@ -12,6 +12,17 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       advanced-styles-for-amelia
  * Domain Path:       /languages
+ * Update URI:        https://api.midheaven.co.uk/advanced-styles-for-amelia
+ *
+ * RELEASING AN UPDATE - CHECKLIST
+ * 1. Update 'Version:' above, PLUGIN_VERSION below, and 'Stable tag' and
+ *    the changelog in readme.txt.
+ * 2. Build the zip from the release commit:
+ *    git archive --format=zip --prefix=advanced-styles-for-amelia/ -o advanced-styles-for-amelia-{version}.zip HEAD
+ * 3. On the licence server, update latest_version and changelog in
+ *    FREE_PLUGINS (includes/class-free-plugin-updates.php), upload the zip
+ *    to the downloads folder on api.midheaven.co.uk, and deploy.
+ * 4. Attach the same zip to a GitHub release.
  *
  * Advanced Styles for Amelia is an independent add-on and is not affiliated
  * with or endorsed by the makers of Amelia.
@@ -28,6 +39,7 @@ const TEXT_DOMAIN      = 'advanced-styles-for-amelia';
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-frontend-styles.php';
 require_once __DIR__ . '/includes/class-admin-settings-page.php';
+require_once __DIR__ . '/includes/class-update-checker.php';
 
 /**
  * Boots the plugin on `init`. Translations must not load earlier than this
@@ -40,6 +52,9 @@ function start_plugin(): void {
 	$plugin_settings = new Settings();
 
 	( new Frontend_Styles( $plugin_settings ) )->register_hooks();
+
+	// Outside is_admin(): WordPress also checks for updates from cron.
+	( new Update_Checker() )->register_hooks();
 
 	if ( is_admin() ) {
 		( new Admin_Settings_Page( $plugin_settings ) )->register_hooks();

@@ -44,6 +44,12 @@ No. Colours and fonts follow what you set in Amelia → Customize. Fill in a Bra
 
 Yes. Load the font on your site as you normally would, then type its name in the font fields.
 
+== Updates and privacy ==
+
+The plugin updates from Midheaven's update server rather than the WordPress plugin directory. About twice a day it sends your site's address and the installed plugin version to api.midheaven.co.uk, which replies with the latest version. The address is used only to deliver updates and count active installs; nothing else about your site or its visitors is sent.
+
+To switch update checks off, add this to your theme's functions.php or a snippet: add_filter( 'advanced_styles_for_amelia_check_for_updates', '__return_false' );
+
 == Changelog ==
 
 = 1.0.0 =
