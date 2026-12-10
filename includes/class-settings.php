@@ -97,7 +97,7 @@ final class Settings {
 					'colour_text_inverse'         => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
 						'label'        => __( 'Text on dark areas', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'Sidebar, footer, popups and event blocks.', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'Sidebar headings and calendar event blocks.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-text-inverse',
 						'placeholder'  => '#f5f7fa',
 						'default'      => '',
@@ -118,10 +118,18 @@ final class Settings {
 						'placeholder'  => '#1e40af',
 						'default'      => '',
 					),
+					'colour_surface'              => array(
+						'type'         => self::FIELD_TYPE_COLOUR,
+						'label'        => __( 'Popup and card background', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'Event popup, footer bar, appointment cards and popovers. Text here uses the Text colour above, so keep the two readable together.', 'advanced-styles-for-amelia' ),
+						'css_variable' => '--amx-color-surface',
+						'placeholder'  => '#ffffff',
+						'default'      => '',
+					),
 					'colour_surface_dark'         => array(
 						'type'         => self::FIELD_TYPE_COLOUR,
 						'label'        => __( 'Dark background', 'advanced-styles-for-amelia' ),
-						'description'  => __( 'Footer bar, popups, event blocks and appointment cards.', 'advanced-styles-for-amelia' ),
+						'description'  => __( 'Calendar event blocks and small icons.', 'advanced-styles-for-amelia' ),
 						'css_variable' => '--amx-color-surface-dark',
 						'placeholder'  => '#1f2933',
 						'default'      => '',

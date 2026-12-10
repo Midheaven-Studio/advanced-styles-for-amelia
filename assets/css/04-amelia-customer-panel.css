@@ -20,8 +20,9 @@
     --cp-sign-in-text-color: var(--amx-color-text);
 
     /* ---------- Appointment cards ---------- */
-    --cp-card-header-background: var(--amx-color-surface-dark);
-    --cp-card-details-background: var(--amx-color-surface-dark);
+    --cp-card-header-background: var(--amx-color-surface);
+    --cp-card-details-background: var(--amx-color-surface);
+    --cp-card-text-color: var(--amx-color-text);
     --cp-service-name-color: var(--amx-color-accent);
     --cp-date-dot-color: var(--amx-color-accent);
     --cp-approved-badge-background: var(--amx-color-accent);
@@ -30,7 +31,8 @@
     --cp-employee-name-text-transform: var(--amx-person-name-text-transform);
 
     /* ---------- Popovers (employee info, reschedule/cancel menu) ---------- */
-    --cp-popover-background: var(--amx-color-surface-dark);
+    --cp-popover-background: var(--amx-color-surface);
+    --cp-popover-text-color: var(--amx-color-text);
     --cp-popover-border: 1px solid var(--amx-color-accent);
     --cp-popover-shadow: var(--amx-container-shadow);
     --cp-popover-heading-font-size: var(--amx-font-size-heading-medium);
@@ -124,6 +126,7 @@
 
 /* Appointment time */
 .amelia-v2-booking #amelia-container .am-cc__time {
+    color: var(--cp-card-text-color) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }
@@ -150,6 +153,7 @@
 
 /* Detail values in the expanded card (duration, price, ...) */
 .amelia-v2-booking #amelia-container .am-cc__data-text {
+    color: var(--cp-card-text-color) !important;
     font-family: var(--amx-font-body) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
@@ -180,12 +184,14 @@
 
 /* "Reschedule" / "Cancel" options in the menu */
 .el-popper .am-cc__edit-text {
+    color: var(--cp-popover-text-color) !important;
     font-weight: var(--amx-font-weight-body) !important;
     font-size: var(--amx-font-size-body) !important;
 }
 
 /* Employee popover heading */
 .el-popover .am-cc__popover-heading {
+    color: var(--cp-popover-text-color) !important;
     font-family: var(--cp-heading-font) !important;
     font-size: var(--cp-popover-heading-font-size) !important;
     font-weight: var(--amx-font-weight-body) !important;
@@ -195,6 +201,7 @@
 
 /* Employee name in the popover */
 .el-popover .am-cc__employee-name {
+    color: var(--cp-popover-text-color) !important;
     font-family: var(--cp-employee-name-font) !important;
     text-transform: var(--cp-employee-name-text-transform) !important;
     font-size: var(--amx-font-size-label) !important;
@@ -202,6 +209,7 @@
 
 /* Employee bio in the popover */
 .el-popover .am-cc__employee-desc.ql-description p {
+    color: var(--cp-popover-text-color) !important;
     font-size: var(--amx-font-size-body) !important;
     font-weight: var(--amx-font-weight-body) !important;
 }

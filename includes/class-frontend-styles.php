@@ -84,7 +84,9 @@ final class Frontend_Styles {
 	}
 
 	public function register_hooks(): void {
-		// Late priority so these load after Amelia's own styles.
+		// Late priority so these come after most theme and plugin styles.
+		// Amelia prints its own stylesheet later still, so the rules rely on
+		// matching Amelia's specificity plus !important, not on load order.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles_if_page_needs_them' ), 100 );
 
 		// Fallbacks for forms the page scan couldn't see.

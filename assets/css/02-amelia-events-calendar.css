@@ -22,11 +22,11 @@
     --ev-calendar-event-name-font-size: 16px;
 
     /* ---------- Modal ---------- */
-    --ev-modal-background: var(--amx-color-surface-dark);
+    --ev-modal-background: var(--amx-color-surface);
     --ev-modal-border: var(--amx-container-border);
     --ev-modal-shadow: var(--amx-container-shadow);
     --ev-modal-border-radius: var(--amx-container-border-radius);
-    --ev-modal-text-color: var(--amx-color-text-inverse);
+    --ev-modal-text-color: var(--amx-color-text);
 
     /* ---------- Event details ---------- */
     --ev-event-name-font: var(--amx-font-heading);
@@ -38,7 +38,7 @@
     --ev-description-highlight-color: var(--amx-color-accent);
     --ev-organiser-name-font: var(--amx-font-person-name);
     --ev-organiser-name-text-transform: var(--amx-person-name-text-transform);
-    --ev-attendees-panel-background: var(--amx-color-surface-dark);
+    --ev-attendees-panel-background: var(--ev-modal-background);
     --ev-attendees-panel-top-border: 1px solid var(--amx-color-accent);
 
     /* ---------- Step titles (Your information, Congratulations) ---------- */
@@ -49,11 +49,11 @@
     --ev-payment-event-label-color: var(--amx-color-accent);
     --ev-checkbox-background: var(--amx-color-surface-darkest);
     --ev-checkbox-tick-color: var(--amx-color-accent);
-    --ev-stripe-name-color: var(--amx-color-text-inverse);
+    --ev-stripe-name-color: var(--ev-modal-text-color);
 
     /* ---------- Congratulations ---------- */
     --ev-congrats-detail-value-color: var(--amx-color-accent);
-    --ev-congrats-detail-label-color: var(--amx-color-text-inverse);
+    --ev-congrats-detail-label-color: var(--ev-modal-text-color);
     --ev-add-to-calendar-card-background: var(--amx-button-background);
     --ev-add-to-calendar-card-text-color: var(--amx-button-text-color);
 }
@@ -122,6 +122,32 @@
     border-radius: var(--ev-modal-border-radius) !important;
     box-shadow: var(--ev-modal-shadow) !important;
     margin: 1px !important; /* stops the border being clipped by the dialog edge */
+}
+
+/* Text colour for everything inside the popup that doesn't have its own
+   colour variable. Keeps text readable whatever --ev-modal-background is.
+   Inactive tabs only, so the active tab keeps Amelia's highlight. */
+.amelia-v2-booking #amelia-container .am-ec__info-name,
+.amelia-v2-booking #amelia-container .am-ec__info-location,
+.amelia-v2-booking #amelia-container .am-eli .am-eli__main .el-tabs__item:not(.is-active),
+.amelia-v2-booking #amelia-container .am-eli .am-eli__timetable-title,
+.amelia-v2-booking #amelia-container .am-eli__description-title,
+.amelia-v2-booking #amelia-container .am-eli__organizer-name,
+.amelia-v2-booking #amelia-container .am-eli__organizer-rank,
+.amelia-v2-booking #amelia-container .am-elf__bringing-heading,
+.amelia-v2-booking #amelia-container .am-el__header-inner__title,
+.amelia-v2-booking #amelia-container .am-elfci__form .am-elfci__item .el-form-item__label,
+.amelia-v2-booking #amelia-container .am-payments__heading,
+.amelia-v2-booking #amelia-container .am-pei__segment-sub p,
+.amelia-v2-booking #amelia-container .am-pei__info span:not(:is(button span)),
+.amelia-v2-booking #amelia-container .am-payments__full .el-checkbox__label,
+.amelia-v2-booking #amelia-container .am-fs__payment-stripe__card p,
+.amelia-v2-booking #amelia-container .am-fs__payment-stripe__address p,
+.amelia-v2-booking #amelia-container .am-fs__payment-stripe .am-fs__payment-stripe__policy p,
+.amelia-v2-booking #amelia-container .am-congrats__main-heading,
+.amelia-v2-booking #amelia-container .am-congrats__info-title,
+.amelia-v2-booking #amelia-container .am-atc-event > p {
+    color: var(--ev-modal-text-color) !important;
 }
 
 /* Match the inner container's corners to the modal's rounded corners */

@@ -15,7 +15,7 @@
    2. Component variables (top of each other file, prefixes --sb-, --ev-,
       --el-, --cp-)
       Each one points at a brand token by default, e.g.
-          --sb-footer-background: var(--amx-color-surface-dark);
+          --sb-footer-background: var(--amx-color-surface);
       Leave it alone to follow the brand, or give it its own value to
       override just that one part of the form.
 
@@ -49,8 +49,13 @@
     /* Main text on the form's main background */
     --amx-color-text: #1f2933;
 
-    /* Text on dark areas: sidebar, footer, modals, event blocks */
+    /* Text on dark areas: sidebar headings and calendar event blocks */
     --amx-color-text-inverse: #f5f7fa;
+
+    /* Light surface: popups, footer bar, appointment cards and popovers.
+       Pair with --amx-color-text. If you make this dark, make the text
+       token light (or use --amx-color-text-inverse) so text stays readable. */
+    --amx-color-surface: #ffffff;
 
     /* Highlight colour: prices, availability, active states, ticks */
     --amx-color-accent: #2563eb;
@@ -58,7 +63,7 @@
     /* Darker partner to the accent: borders and glows */
     --amx-color-accent-strong: #1e40af;
 
-    /* Dark surface: footer, modal backgrounds, event blocks, cards */
+    /* Dark surface: calendar event blocks, sidebar extras, small icons */
     --amx-color-surface-dark: #1f2933;
 
     /* Darkest surface: checkboxes, package price pills */
