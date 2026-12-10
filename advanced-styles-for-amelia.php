@@ -44,6 +44,15 @@ function start_plugin(): void {
 	if ( is_admin() ) {
 		( new Admin_Settings_Page( $plugin_settings ) )->register_hooks();
 	}
+
+	/**
+	 * Fires once the plugin has loaded. Add-ons such as a Pro version hook
+	 * in here to know the free plugin is active, and which version
+	 * (Midheaven\AdvancedStylesForAmelia\PLUGIN_VERSION).
+	 *
+	 * @param Settings $plugin_settings
+	 */
+	do_action( 'advanced_styles_for_amelia_loaded', $plugin_settings );
 }
 
 add_action( 'init', __NAMESPACE__ . '\\start_plugin' );

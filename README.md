@@ -52,6 +52,25 @@ Every rule in the stylesheets has a comment saying which part of the form it tar
 
 The stylesheets work on their own. Load `00-amelia-brand-tokens.css` first, then the form files you need, and edit the variables at the top of each file.
 
+## For developers: extending the plugin
+
+Add-ons (such as a future Pro version) can extend the plugin through these hooks. Hook them inside `advanced_styles_for_amelia_loaded`, which also tells you the free plugin is active.
+
+| Hook | Type | Use it to |
+| --- | --- | --- |
+| `advanced_styles_for_amelia_loaded` | action | Know the plugin is active; receives the `Settings` object. Version: `Midheaven\AdvancedStylesForAmelia\PLUGIN_VERSION`. |
+| `advanced_styles_for_amelia_settings_sections` | filter | Add settings sections or fields. Values are saved in the plugin's option and sanitised by type; a field with a `css_variable` is written to the `:root` overrides automatically. |
+| `advanced_styles_for_amelia_sanitise_field` | filter | Sanitise a field type of your own (`$clean, $raw, $field_definition, $field_id`). Unhandled types are discarded. |
+| `advanced_styles_for_amelia_render_field` | action | Render a field type of your own (`$field_id, $field_definition, $saved_value, $html_name, $html_id`). |
+| `advanced_styles_for_amelia_extra_stylesheets` | filter | Load stylesheets after the form stylesheets: items of `handle`, `src`, `version`. |
+| `advanced_styles_for_amelia_extra_css` | filter | Add CSS after the layout extras and before the user's Custom CSS. |
+| `advanced_styles_for_amelia_styles_enqueued` | action | Run code once the styles are enqueued, e.g. load fonts. |
+| `advanced_styles_for_amelia_settings_sidebar` | action | Add a box to the top of the settings page sidebar. |
+| `advanced_styles_for_amelia_show_more_for_amelia_card` | filter | Return false to hide the "More for Amelia" card. |
+| `advanced_styles_for_amelia_load_on_current_page` | filter | Force the styles on or off for the current page. |
+
+`Settings::sanitise_colour()`, `sanitise_single_css_value()` and `sanitise_css_code()` are public for reuse.
+
 ## Contributing
 
 Found a part of an Amelia form you can't style? Issues and pull requests are welcome.
