@@ -1,0 +1,49 @@
+/* Settings page layout: form on the left, info cards on the right. */
+
+.advanced-styles-for-amelia-settings__layout {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.advanced-styles-for-amelia-settings__form {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.advanced-styles-for-amelia-settings__sidebar {
+	flex: 0 0 280px;
+	margin-top: 20px;
+}
+
+.advanced-styles-for-amelia-settings__card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 16px;
+	margin-bottom: 16px;
+}
+
+.advanced-styles-for-amelia-settings__card h2 {
+	margin-top: 0;
+}
+
+/* Separate each settings section visually. */
+.advanced-styles-for-amelia-settings__form h2 {
+	padding-top: 16px;
+	border-top: 1px solid #c3c4c7;
+}
+
+.advanced-styles-for-amelia-settings__form h2:first-of-type {
+	border-top: none;
+}
+
+@media (max-width: 960px) {
+	.advanced-styles-for-amelia-settings__layout {
+		flex-direction: column;
+	}
+
+	.advanced-styles-for-amelia-settings__sidebar {
+		flex-basis: auto;
+		width: 100%;
+	}
+}

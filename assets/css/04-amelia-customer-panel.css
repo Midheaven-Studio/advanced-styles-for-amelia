@@ -1,0 +1,252 @@
+/* ==========================================================================
+   AMELIA ADVANCED STYLES: CUSTOMER PANEL (2.0)
+   Shortcode: [ameliacustomerpanel]
+   Requires: 00-amelia-brand-tokens.css loaded first
+
+   Covers the sign-in screen, the appointments list, the employee popover and
+   the reschedule/cancel dialogs.
+
+   About the !important and #amelia-container: see the note at the top of
+   01-amelia-step-booking.css.
+   ========================================================================== */
+
+:root {
+
+    /* ---------- Headings ---------- */
+    --cp-heading-font: var(--amx-font-heading);
+    --cp-heading-font-size: var(--amx-font-size-heading-large);
+
+    /* ---------- Sign-in screen ---------- */
+    --cp-sign-in-text-color: var(--amx-color-text);
+
+    /* ---------- Appointment cards ---------- */
+    --cp-card-header-background: var(--amx-color-surface-dark);
+    --cp-card-details-background: var(--amx-color-surface-dark);
+    --cp-service-name-color: var(--amx-color-accent);
+    --cp-date-dot-color: var(--amx-color-accent);
+    --cp-approved-badge-background: var(--amx-color-accent);
+    --cp-approved-badge-text-color: var(--amx-color-surface-darkest);
+    --cp-employee-name-font: var(--amx-font-person-name);
+    --cp-employee-name-text-transform: var(--amx-person-name-text-transform);
+
+    /* ---------- Popovers (employee info, reschedule/cancel menu) ---------- */
+    --cp-popover-background: var(--amx-color-surface-dark);
+    --cp-popover-border: 1px solid var(--amx-color-accent);
+    --cp-popover-shadow: var(--amx-container-shadow);
+    --cp-popover-heading-font-size: var(--amx-font-size-heading-medium);
+    /* Pulls the popover heading up. Large display fonts often carry extra
+       space above the letters; use a negative value like -20px to tighten. */
+    --cp-popover-heading-offset: 0px;
+}
+
+
+/* ==========================================================================
+   SIGN-IN SCREEN
+   ========================================================================== */
+
+/* "Sign in" title */
+.amelia-v2-booking #amelia-container .am-asi__header {
+    font-family: var(--cp-heading-font) !important;
+    font-size: var(--cp-heading-font-size) !important;
+    line-height: var(--amx-heading-line-height) !important;
+}
+
+/* Intro text under the title */
+.amelia-v2-booking #amelia-container .am-asi__text {
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--amx-font-size-body) !important;
+    color: var(--cp-sign-in-text-color) !important;
+}
+
+/* "Email" / "Password" labels */
+.amelia-v2-booking #amelia-container .am-asi__form .am-ff__item-label {
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--amx-font-size-label) !important;
+}
+
+/* "Forgot your password?" text */
+.amelia-v2-booking #amelia-container .am-asi__footer-text {
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--amx-font-size-body) !important;
+}
+
+
+/* ==========================================================================
+   PANEL LAYOUT
+   ========================================================================== */
+
+/* Page title, e.g. "Appointments" */
+.amelia-v2-booking #amelia-container .am-caph__text {
+    font-family: var(--cp-heading-font) !important;
+    font-size: var(--cp-heading-font-size) !important;
+    line-height: var(--amx-heading-line-height) !important;
+}
+
+/* Sidebar menu items ("Appointments", "Events", "Profile") */
+.amelia-v2-booking #amelia-container .am-fs-sb__page-heading {
+    font-size: var(--amx-font-size-label) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Date-range filter: start date, end date and the separator between them */
+.amelia-v2-booking #amelia-container .am-date-picker-wrapper .am-date-picker__input-start,
+.amelia-v2-booking #amelia-container .am-date-picker-wrapper .am-date-picker__input-end,
+.amelia-v2-booking #amelia-container .am-date-picker-wrapper .am-date-picker__input-separator {
+    font-size: var(--amx-font-size-body) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+
+/* ==========================================================================
+   APPOINTMENT CARDS
+   ========================================================================== */
+
+/* Date heading above each day's appointments */
+.amelia-v2-booking #amelia-container .am-capa__date {
+    font-size: var(--amx-font-size-label) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Dot next to that date */
+.amelia-v2-booking #amelia-container .am-capa__date::before {
+    background-color: var(--cp-date-dot-color) !important;
+}
+
+/* Collapsed card header (time, service, status) */
+.amelia-v2-booking #amelia-container .am-cc__heading-wrapper {
+    background: var(--cp-card-header-background) !important;
+}
+
+/* Expanded card body (duration, employee, price, ...) */
+.amelia-v2-booking #amelia-container .am-cc__content-inner {
+    background-color: var(--cp-card-details-background) !important;
+}
+
+/* Appointment time */
+.amelia-v2-booking #amelia-container .am-cc__time {
+    font-size: var(--amx-font-size-body) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Service name */
+.amelia-v2-booking #amelia-container .am-cc__name {
+    color: var(--cp-service-name-color) !important;
+    font-size: var(--amx-font-size-body) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* "Approved" status badge */
+.amelia-v2-booking #amelia-container .am-cc__status-approved {
+    color: var(--cp-approved-badge-text-color) !important;
+    background-color: var(--cp-approved-badge-background) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--amx-font-size-body) !important;
+}
+
+/* Dot inside the "Approved" badge */
+.amelia-v2-booking #amelia-container .am-cc__status-approved::before {
+    background-color: var(--cp-approved-badge-text-color) !important;
+}
+
+/* Detail values in the expanded card (duration, price, ...) */
+.amelia-v2-booking #amelia-container .am-cc__data-text {
+    font-family: var(--amx-font-body) !important;
+    font-size: var(--amx-font-size-body) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* Employee name: the detail item with a tooltip trigger. Declared after the
+   rule above so it wins on font-family and size. */
+.amelia-v2-booking #amelia-container .am-cc__data.el-tooltip__trigger .am-cc__data-text {
+    font-family: var(--cp-employee-name-font) !important;
+    text-transform: var(--cp-employee-name-text-transform) !important;
+    font-size: var(--amx-font-size-label) !important;
+}
+
+
+/* ==========================================================================
+   POPOVERS
+   Rendered at the end of <body>, outside the panel, so these aren't scoped
+   to #amelia-container. .el-popover.el-popper styles every Element Plus
+   popover on the page, which on most sites means only Amelia's.
+   ========================================================================== */
+
+/* Popover box: employee info and the reschedule/cancel menu */
+.el-popover.el-popper {
+    background: var(--cp-popover-background) !important;
+    border: var(--cp-popover-border) !important;
+    box-shadow: var(--cp-popover-shadow) !important;
+}
+
+/* "Reschedule" / "Cancel" options in the menu */
+.el-popper .am-cc__edit-text {
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--amx-font-size-body) !important;
+}
+
+/* Employee popover heading */
+.el-popover .am-cc__popover-heading {
+    font-family: var(--cp-heading-font) !important;
+    font-size: var(--cp-popover-heading-font-size) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+    line-height: var(--amx-heading-line-height) !important;
+    margin-top: var(--cp-popover-heading-offset) !important;
+}
+
+/* Employee name in the popover */
+.el-popover .am-cc__employee-name {
+    font-family: var(--cp-employee-name-font) !important;
+    text-transform: var(--cp-employee-name-text-transform) !important;
+    font-size: var(--amx-font-size-label) !important;
+}
+
+/* Employee bio in the popover */
+.el-popover .am-cc__employee-desc.ql-description p {
+    font-size: var(--amx-font-size-body) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+
+/* ==========================================================================
+   RESCHEDULE AND CANCEL DIALOGS
+   ========================================================================== */
+
+/* "Date & time" title in the reschedule dialog */
+.amelia-v2-booking #amelia-container .am-csd__header-text {
+    font-family: var(--cp-heading-font) !important;
+    font-size: var(--cp-heading-font-size) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+    line-height: var(--amx-heading-line-height) !important;
+}
+
+/* Day names across the top of the calendar (Mon, Tue, ...) */
+.amelia-v2-booking #amelia-container .am-advsc.fc-theme-standard th.am-advsc__dayGridMonth-header-cell .fc-col-header-cell-cushion {
+    font-size: var(--amx-font-size-body) !important;
+    font-weight: var(--amx-font-weight-body) !important;
+}
+
+/* "Are you sure you want to cancel?" text */
+.amelia-v2-booking #amelia-container .am-csd__cancel .am-csd__content p {
+    font-weight: var(--amx-font-weight-body) !important;
+    font-size: var(--amx-font-size-body) !important;
+}
+
+
+/* ==========================================================================
+   OPTIONAL EXTRAS: uncomment to use
+   ========================================================================== */
+
+/* Fixed dialog heights. Useful when larger fonts make the cancel or
+   reschedule dialogs cut off their content. The second rule uses :has() to
+   target only the dialog containing a calendar (the reschedule one).
+
+.amelia-v2-booking #amelia-container .am-slide-popup__block-inner.am-position-center {
+    height: 180px !important;
+    left: 50% !important;
+}
+
+.amelia-v2-booking #amelia-container .am-slide-popup__block-inner.am-position-center:has(div.am-csd__inner > div.am-csd__content > div.am-fs-dt__calendar) {
+    height: 500px !important;
+    left: 50% !important;
+}
+*/

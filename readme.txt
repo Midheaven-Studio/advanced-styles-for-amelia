@@ -1,0 +1,50 @@
+=== Advanced Styles for Amelia ===
+Contributors: midheaven
+Tags: amelia, booking, styles, css, customizer
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Style every part of the Amelia booking forms, not just the parts Amelia's customiser covers.
+
+== Description ==
+
+Amelia's customiser covers the main colours of its booking forms, but many parts can't be changed without writing CSS. Advanced Styles for Amelia adds brand settings and layout options that reach the rest.
+
+* Brand settings for colours, fonts, buttons and corner rounding, applied across every Amelia 2.0 form at once.
+* Covers the sidebar, progress bar, package badges, event popup, payment summary, congratulations pages, customer panel popovers and more.
+* Layout extras: full-width events calendar, hide the month arrows, hide the spaces-left count, and more.
+* A custom CSS box, with 80+ documented CSS variables you can set.
+* Styles only load on pages that show an Amelia form.
+
+Supports the Amelia 2.0 step-by-step booking form, events calendar, events list and customer panel.
+
+Advanced Styles for Amelia is an independent add-on, not affiliated with or endorsed by the makers of Amelia.
+
+== Installation ==
+
+1. Upload the plugin through Plugins → Add New → Upload Plugin, or install it from the plugin directory.
+2. Activate it.
+3. Go to Settings → Amelia Styles.
+
+== Frequently Asked Questions ==
+
+= A form on my site isn't being styled =
+
+Tick "Load on every page" under Forms to style. This covers forms placed somewhere the plugin can't detect, such as a custom template.
+
+= Where do I set the main form background colour? =
+
+In Amelia → Customize. This plugin styles the parts the customiser can't reach, so choose text colours here that read well on the backgrounds you set there.
+
+= Can I use a custom font? =
+
+Yes. Load the font on your site as you normally would, then type its name in the font fields.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.

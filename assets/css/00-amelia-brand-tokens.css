@@ -1,0 +1,120 @@
+/* ==========================================================================
+   AMELIA ADVANCED STYLES: BRAND TOKENS
+   by Midheaven (midheaven.co.uk)
+
+   Load this file FIRST. The other files (step booking, events, events list,
+   customer panel) all read their colours, fonts and button styles from the
+   variables below. Change your brand here once and it carries through every
+   Amelia form on the site.
+
+   HOW THE SYSTEM WORKS
+   --------------------
+   1. Brand tokens (this file, prefix --amx-)
+      Your global palette, type and button styles.
+
+   2. Component variables (top of each other file, prefixes --sb-, --ev-,
+      --el-, --cp-)
+      Each one points at a brand token by default, e.g.
+          --sb-footer-background: var(--amx-color-surface-dark);
+      Leave it alone to follow the brand, or give it its own value to
+      override just that one part of the form.
+
+   3. Rules (below the variables in each file)
+      Every rule has a comment saying which part of the form it targets.
+      You shouldn't need to edit the rules, only the variables.
+
+   WHY :root AND NOT .amelia-v2-booking?
+   -------------------------------------
+   Amelia renders dropdowns, popovers and modals (Element Plus "poppers")
+   at the end of <body>, outside the booking form wrapper. Variables declared
+   on the wrapper wouldn't reach them, so tokens live on :root. The --amx-
+   prefix keeps them from clashing with your theme's own variables.
+
+   COLOURS: MATCH YOUR AMELIA CUSTOMISER
+   -------------------------------------
+   These sheets style what Amelia's customiser can't reach. Background colours
+   for the main form and sidebar still come from Amelia → Customize, so set
+   the text colours here to read well on whatever you chose there.
+   ========================================================================== */
+
+/* FONTS
+   To use a web font (Adobe Fonts, Google Fonts, self-hosted), load it in your
+   theme as you normally would, then put its family name in the font tokens
+   below. "inherit" means "use whatever font the surrounding page uses". */
+
+:root {
+
+    /* ---------- Colours ---------- */
+
+    /* Main text on the form's main background */
+    --amx-color-text: #1f2933;
+
+    /* Text on dark areas: sidebar, footer, modals, event blocks */
+    --amx-color-text-inverse: #f5f7fa;
+
+    /* Highlight colour: prices, availability, active states, ticks */
+    --amx-color-accent: #2563eb;
+
+    /* Darker partner to the accent: borders and glows */
+    --amx-color-accent-strong: #1e40af;
+
+    /* Dark surface: footer, modal backgrounds, event blocks, cards */
+    --amx-color-surface-dark: #1f2933;
+
+    /* Darkest surface: checkboxes, package price pills */
+    --amx-color-surface-darkest: #111827;
+
+    /* Border colour used around containers and modals */
+    --amx-color-border: var(--amx-color-accent-strong);
+
+
+    /* ---------- Typography ---------- */
+
+    --amx-font-heading: inherit;          /* Big titles ("Select service", "Congratulations") */
+    --amx-font-body: inherit;             /* Everything else */
+    --amx-font-person-name: inherit;      /* Employee and organiser names */
+
+    --amx-font-weight-body: 400;
+    --amx-font-weight-strong: 600;
+
+    --amx-font-size-heading-large: 40px;  /* Main page titles */
+    --amx-font-size-heading-large-mobile: 32px;
+    --amx-font-size-heading-medium: 30px; /* Event names, sidebar headings */
+    --amx-font-size-label: 18px;          /* Field labels, section titles */
+    --amx-font-size-body: 16px;           /* Paragraphs and input text */
+    --amx-font-size-small: 13px;          /* Small print, support email */
+
+    --amx-heading-line-height: 1.15;
+
+    /* Uppercase is common for names in display fonts. Set to "none" to keep
+       names as typed. */
+    --amx-person-name-text-transform: none;
+
+
+    /* ---------- Buttons ----------
+       --amx-button-background uses the `background` shorthand, so it accepts
+       a plain colour, a gradient, or an image:
+           var(--amx-color-accent)
+           linear-gradient(135deg, #b87333, #e0a96d)
+           url("/wp-content/uploads/my-texture.jpg") center / cover        */
+
+    --amx-button-background: var(--amx-color-accent);
+    --amx-button-text-color: #ffffff;
+    --amx-button-font: var(--amx-font-body);
+    --amx-button-font-size: 18px;
+    --amx-button-font-size-small: 16px;   /* Smaller buttons in the event calendar */
+    --amx-button-font-weight: 700;
+    --amx-button-padding: 14px 22px;
+    --amx-button-border-radius: 4px;
+    --amx-button-border: none;
+    --amx-button-text-transform: none;    /* "uppercase" for all-caps buttons */
+    --amx-button-letter-spacing: normal;
+    --amx-button-shadow: none;
+
+
+    /* ---------- Containers ---------- */
+
+    --amx-container-border-radius: 6px;
+    --amx-container-border: 1px solid var(--amx-color-border);
+    --amx-container-shadow: 0 0 10px rgba(0, 0, 0, 0.12);
+}
